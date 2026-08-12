@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-TW"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260812-05-370e8b7","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/7949ff62d67710d5.telemetry_sdk.js" integrity="sha512-KIvXA82Di44YY/RH9/63A9MuTuavYgDFG8PfErJn7Wli4K0LAOk+coo/aPXk3+ZNL96nHh9VYD4PE+fLes+laQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlightLog System</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: linear-gradient(135deg, #2a1b28 0%, #170d18 100%); min-height: 100vh; }
+    .hero-overlay { background: linear-gradient(to bottom, rgba(42,27,40,0.5), rgba(23,13,24,0.95)); }
+    /* 自訂捲軸樣式 */
+    ::-webkit-scrollbar { height: 8px; width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(30, 20, 30, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(230, 0, 92, 0.4); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(230, 0, 92, 0.7); }
+  </style>
+  <script src="/_sdk/eba18683f23e5798.resizing_sdk.js" type="text/javascript" integrity="sha512-E0UWUllhwPXaNJtjyTKXWKrIE+FruPfFpO4mRmMDP2LI+U9bOizy5npCq6xx/JyWcvSK7D3TFf2wFR2Mha9kbA=="></script>
+ <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script></head>
+ <body data-template-id="__page-root" class="min-h-screen text-white w-full flex flex-col">
+  <header class="relative h-40 overflow-hidden shrink-0"><img data-template-id="hero-image" class="canva-image absolute inset-0 w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/18719092/pexels-photo-18719092.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Close-up view of airplane cockpit instrumentation with modern digital displays.">
+   <div class="hero-overlay absolute inset-0 flex items-center justify-center">
+    <h1 data-template-id="page-title" class="canva-text text-3xl font-bold tracking-wide" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 32px;">FlightLog System</h1>
+   </div>
+  </header>
+
+  <main class="max-w-[96vw] mx-auto px-4 py-6 w-full flex-grow flex flex-col">
+   <!-- 頁首統計列 -->
+   <div class="flex items-center justify-between mb-6 bg-slate-900/50 p-4 rounded-xl border border-pink-900/40 backdrop-blur-sm">
+    <div>
+      <p data-template-id="total-hours-label" class="canva-text text-sm opacity-70" style="color: #f3cede; font-weight: 400; font-style: normal; font-size: 16px;">總飛行時數統計</p>
+      <p class="text-xs opacity-50" style="color: #f3cede;">依機型分別計算</p>
+    </div>
+    <div class="flex items-center gap-4 text-sm font-semibold">
+      <div class="bg-slate-800/80 px-4 py-2 rounded-lg border border-pink-500/20 shadow">
+        <span class="opacity-60 mr-2" style="color: #f3cede;">A359:</span>
+        <span id="hours-a359" style="color: #f7a8c4;" class="text-base font-bold">0:00</span>
+      </div>
+      <div class="bg-slate-800/80 px-4 py-2 rounded-lg border border-pink-500/20 shadow">
+        <span class="opacity-60 mr-2" style="color: #f3cede;">A35K:</span>
+        <span id="hours-a35k" style="color: #f7a8c4;" class="text-base font-bold">0:00</span>
+      </div>
+    </div>
+   </div>
+
+   <!-- 表格容器 -->
+   <div class="bg-slate-900/60 rounded-xl border border-pink-900/40 overflow-hidden shadow-2xl flex-grow flex flex-col">
+    <div class="overflow-x-auto w-full">
+     <table class="w-full text-center border-collapse text-xs">
+      <thead>
+       <tr class="bg-slate-800/90 text-pink-200 border-b border-pink-900/50 whitespace-nowrap">
+        <th class="p-3 font-semibold text-center align-middle">日期</th>
+        <th class="p-3 font-semibold text-center align-middle">機型</th>
+        <th class="p-3 font-semibold text-center align-middle">出發地</th>
+        <th class="p-3 font-semibold text-center align-middle w-6"></th>
+        <th class="p-3 font-semibold text-center align-middle">目的地</th>
+        <th class="p-3 font-semibold text-center align-middle">飛行時間</th>
+        <th class="p-3 font-semibold text-center align-middle">高度 (FL)</th>
+        <th class="p-3 font-semibold text-center align-middle">PAX</th>
+        <th class="p-3 font-semibold text-center align-middle">Cargo</th>
+        <th class="p-3 font-semibold text-center align-middle">起飛重量</th>
+        <th class="p-3 font-semibold text-center align-middle">TFG</th>
+        <th class="p-3 font-semibold text-center align-middle">TTG</th>
+        <th class="p-3 font-semibold text-center align-middle">ENR</th>
+        <th class="p-3 font-semibold text-center align-middle">Remaining</th>
+        <th class="p-3 font-semibold text-center align-middle">TFU</th>
+        <th class="p-3 font-semibold text-center align-middle">降落速度</th>
+        <th class="p-3 font-semibold text-center align-middle">Landing V/S</th>
+        <th class="p-3 font-semibold text-center align-middle">操作</th>
+       </tr>
+      </thead>
+      <tbody id="flight-table-body" class="divide-y divide-pink-900/20 text-slate-200">
+       <!-- 動態渲染表格內容 -->
+      </tbody>
+     </table>
+    </div>
+    
+    <!-- 空資料提示 -->
+    <div id="empty-state" class="py-16 text-center opacity-50 flex flex-col items-center justify-center gap-2" style="color: #d1b3c4;">
+     <i data-lucide="plane-takeoff" class="w-10 h-10 opacity-40"></i>
+     <p class="text-sm">尚無飛行紀錄，點擊右下角按鈕新增紀錄</p>
+    </div>
+   </div>
+  </main>
+
+  <!-- 右下角懸浮按鈕 (FAB) -->
+  <button id="fab-add-btn" class="fixed bottom-6 right-6 bg-pink-600 hover:bg-pink-500 text-white rounded-full p-4 shadow-2xl flex items-center gap-2 transition-all duration-300 hover:scale-105 z-40 border border-pink-400/30" onclick="toggleForm()" style="background: #e6005c;">
+    <i data-lucide="plus" class="w-6 h-6"></i>
+    <span class="font-medium pr-1 text-sm hidden sm:inline">新增紀錄</span>
+  </button>
+
+  <!-- 表單 Modal (對話盒) -->
+  <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+   <div class="w-full max-w-2xl bg-slate-900 border border-pink-900/60 rounded-2xl p-6 shadow-2xl relative my-8" style="background: rgba(38, 20, 35, 0.95);">
+    <div class="flex items-center justify-between mb-4 border-b border-pink-900/40 pb-3">
+      <h3 class="text-lg font-bold text-pink-100 flex items-center gap-2">
+        <i data-lucide="file-plus" class="w-5 h-5 text-pink-500"></i> 新增飛行紀錄
+      </h3>
+      <button class="text-slate-400 hover:text-white" onclick="toggleForm()">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <form id="flight-form" class="space-y-3" onsubmit="handleSubmit(event)">
+     <div class="grid grid-cols-2 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-date" style="color: #f3cede;">日期</label>
+       <input id="f-date" type="date" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-aircraft" style="color: #f3cede;">機型</label>
+       <select id="f-aircraft" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+        <option value="A359">A359</option>
+        <option value="A35K">A35K</option>
+        <option value="B77W">B77W</option>
+       </select>
+      </div>
+     </div>
+     <div class="grid grid-cols-4 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-dep-iata" style="color: #f3cede;">出發 IATA</label>
+       <input id="f-dep-iata" type="text" placeholder="例: TPE" maxlength="3" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white uppercase focus:outline-none focus:border-pink-500" oninput="autoFillICAO('dep')">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-dep-icao" style="color: #f3cede;">出發 ICAO</label>
+       <input id="f-dep-icao" type="text" placeholder="例: RCTP" maxlength="4" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white uppercase focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-dest-iata" style="color: #f3cede;">目的 IATA</label>
+       <input id="f-dest-iata" type="text" placeholder="例: HND" maxlength="3" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white uppercase focus:outline-none focus:border-pink-500" oninput="autoFillICAO('dest')">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-dest-icao" style="color: #f3cede;">目的 ICAO</label>
+       <input id="f-dest-icao" type="text" placeholder="例: RJTT" maxlength="4" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white uppercase focus:outline-none focus:border-pink-500">
+      </div>
+     </div>
+     <div class="grid grid-cols-3 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-pax" style="color: #f3cede;">乘客數量 (PAX)</label>
+       <input id="f-pax" type="number" min="0" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-cargo" style="color: #f3cede;">Cargo</label>
+       <input id="f-cargo" type="number" min="0" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-tow" style="color: #f3cede;">起飛重量 (TOW)</label>
+       <input id="f-tow" type="number" min="0" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+     </div>
+     <div class="grid grid-cols-3 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-tfg" style="color: #f3cede;">TFG</label>
+       <input id="f-tfg" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-ttg" style="color: #f3cede;">TTG</label>
+       <input id="f-ttg" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-enr" style="color: #f3cede;">ENR</label>
+       <input id="f-enr" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+     </div>
+     <div class="grid grid-cols-3 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-remaining" style="color: #f3cede;">REMAINING</label>
+       <input id="f-remaining" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-tfu" style="color: #f3cede;">TFU</label>
+       <input id="f-tfu" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-fl" style="color: #f3cede;">飛行高度 (FL)</label>
+       <input id="f-fl" type="text" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+     </div>
+     <div class="grid grid-cols-4 gap-3">
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-lspd" style="color: #f3cede;">降落速度</label>
+       <input id="f-lspd" type="number" min="0" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-lvs" style="color: #f3cede;">Landing V/S</label>
+       <input id="f-lvs" type="number" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-hours" style="color: #f3cede;">小時</label>
+       <input id="f-hours" type="number" min="0" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+      <div>
+       <label class="text-xs opacity-70 block mb-1" for="f-minutes" style="color: #f3cede;">分鐘</label>
+       <input id="f-minutes" type="number" min="0" max="59" class="w-full bg-slate-800/80 border border-pink-500/30 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-pink-500">
+      </div>
+     </div>
+     <div class="pt-3 flex gap-3">
+      <button type="button" onclick="toggleForm()" class="w-1/3 py-2 rounded-lg font-medium bg-slate-800 hover:bg-slate-700 text-slate-300">取消</button>
+      <button type="submit" class="w-2/3 py-2 rounded-lg font-medium transition-colors hover:opacity-90" style="background: #e6005c; color: #ffffff;">儲存紀錄</button>
+     </div>
+    </form>
+   </div>
+  </div>
+
+  <script src="/_sdk/6e31def43ecdfeab.editing_sdk.js" integrity="sha512-dLsCmEXoPwwgpykZ4cBcMyQIrP+91IJR9KNOwXo5DW+WeKKF+Uo/SerDyq8ysa/BlG5uxbgAtmcz7kiob0VKYA=="></script>
+  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
+  <script>
+    let flights = [];
+    let isSdkReady = false;
+
+    const AIRPORT_MAP = {
+      "TPE": "RCTP", "TSA": "RCSS", "KHH": "RCKH", "RMQ": "RCMQ", "TNN": "RCNN",
+      "HUN": "RCYU", "TTT": "RCFN", "MZG": "RCQC", "KMN": "RCBS", "LZN": "RCFG",
+      "HND": "RJTT", "NRT": "RJAA", "KIX": "RJBB", "ITM": "RJOO", "FUK": "RJFF",
+      "CTS": "RJCC", "OKA": "ROAH", "NGO": "RJGG", "SDJ": "RJSS", "KOJ": "RJFK",
+      "KMJ": "RJFT", "TAK": "RJOT", "MYJ": "RJOM", "FSZ": "RJNS", "OKJ": "RJOB",
+      "ICN": "RKSI", "GMP": "RKSS", "PUS": "RKPK", "CJU": "RKPC", "TAE": "RKTN",
+      "HKG": "VHHH", "MFM": "VMMC", "PVG": "ZSPD", "SHA": "ZSSS", "PEK": "ZBAA",
+      "PKX": "ZBAD", "CAN": "ZGGG", "SZX": "ZGOW", "CTU": "ZUUU", "TFU": "ZUTF",
+      "CKG": "ZUCK", "KMG": "ZPPP", "XIY": "ZLXY", "HGH": "ZSHC", "NKG": "ZSNJ",
+      "XMN": "ZSAM", "TAO": "ZSQD", "DLC": "ZYTL", "SHE": "ZYTX", "CSX": "ZGHA",
+      "SIN": "WSSS", "BKK": "VTBS", "DMK": "VTBD", "HKT": "VTSP", "CNX": "VTCC",
+      "KUL": "WMKK", "PEN": "WMKP", "BKI": "WBKK", "CGK": "WIII", "DPS": "WADD",
+      "SUB": "WWAR", "SGN": "VVTS", "HAN": "VVNB", "DAD": "VVDN", "PNH": "VDPP",
+      "REP": "VDSR", "RGN": "VYYYY", "MNL": "RPLL", "CEB": "RPVM", "MPH": "RPVE",
+      "DEL": "VIDP", "BOM": "VABB", "MAA": "VOMM", "BLR": "VOBL", "CMB": "VCBI",
+      "DXB": "OMDB", "DWC": "OMDW", "AUH": "OMAA", "DOH": "OTHH", "MCT": "OOMS",
+      "RUH": "OERK", "JED": "OEJN", "TLV": "LLBG", "AMM": "OJAI", "IST": "LTFM", "SAW": "LTFJ",
+      "LAX": "KLAX", "JFK": "KJFK", "EWR": "KEWR", "LGA": "KLGA", "SFO": "KSFO",
+      "SEA": "KSEA", "ORD": "KORD", "MDW": "KMDW", "DFW": "KDFW", "DAL": "KDAL",
+      "ATL": "KATL", "MIA": "KMIA", "FLL": "KFLL", "MCO": "KMCO", "BOS": "KBOS",
+      "IAD": "KIAD", "DCA": "KDCA", "DEN": "KDEN", "PHX": "KPHX", "LAS": "KLAS",
+      "PDX": "KPDX", "SAN": "KSAN", "SJC": "KSJC", "OAK": "KOAK", "SLC": "KSLC",
+      "MSP": "KMSP", "DTW": "KDTW", "PHL": "KPHL", "CLT": "KCLT", "IAH": "KIAH",
+      "HOU": "KHOU", "ANC": "PANC", "HNL": "PHNL",
+      "YVR": "CYVR", "YYZ": "CYYZ", "YUL": "CYUL", "YYC": "CYYC", "YEG": "CYEG", "YOW": "CYOW",
+      "MEX": "MMMX", "CUN": "MMUN",
+      "LHR": "EGLL", "LGW": "EGKK", "STN": "EGSS", "MAN": "EGCC", "EDI": "EGPH",
+      "CDG": "LFPG", "ORY": "LFPO", "NCE": "LFMN",
+      "FRA": "EDDF", "MUC": "EDDM", "BER": "EDDB", "HAM": "EDDH", "DUS": "EDDL",
+      "AMS": "EHAM", "BRU": "EBBR", "ZRH": "LSZH", "GVA": "LSGG", "VIE": "LOWW",
+      "FCO": "LIRF", "MXP": "LIMC", "VCE": "LIPZ",
+      "MAD": "LEMD", "BCN": "LEBL", "AGP": "LEMG", "LIS": "LPPT",
+      "CPH": "EKCH", "ARN": "ESSA", "OSL": "ENGM", "HEL": "EFHK", "KEF": "BIKF",
+      "ATH": "LGAV", "IST": "LTFM", "WAW": "EPWA", "PRG": "LKPR", "BUD": "LHBP",
+      "SVO": "UUEE", "DME": "UUDD",
+      "SYD": "YSSY", "MEL": "YMML", "BNE": "YBBN", "PER": "YPPH", "ADL": "YPAD",
+      "CNS": "YBCS", "DRW": "YPDN", "OOL": "YBCG",
+      "AKL": "NZAA", "CHC": "NZCH", "WLG": "NZWN", "NAN": "NFFN", "PPT": "NTAA", "GRU": "SBGR", "EZE": "SAEZ"
+    };
+
+    function autoFillICAO(type) {
+      const iataInput = document.getElementById(`f-${type}-iata`);
+      const icaoInput = document.getElementById(`f-${type}-icao`);
+      const val = (iataInput.value || '').trim().toUpperCase();
+      if (val.length === 3) {
+        iataInput.value = val;
+        if (AIRPORT_MAP[val]) icaoInput.value = AIRPORT_MAP[val];
+      }
+    }
+
+    function formatHoursToHM(decimalHours) {
+      const totalMinutes = Math.round((Number(decimalHours) || 0) * 60);
+      const hrs = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      return `${hrs}:${mins.toString().padStart(2, '0')}`;
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        flights = data;
+        renderFlights();
+      }
+    };
+
+    async function initApp() {
+      if (window.dataSdk && window.dataSdk.init) {
+        try {
+          const r = await window.dataSdk.init(dataHandler);
+          if (r && r.isOk) isSdkReady = true;
+        } catch (err) {
+          console.warn("Data SDK 初始化失敗，切換至本地模式", err);
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function toggleForm() {
+      const modal = document.getElementById('modal-overlay');
+      modal.classList.toggle('hidden');
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('[type="submit"]');
+      btn.disabled = true;
+
+      const record = {
+        flight_date: document.getElementById('f-date').value || new Date().toISOString().split('T')[0],
+        departure_iata: (document.getElementById('f-dep-iata').value || '').toUpperCase(),
+        departure_icao: (document.getElementById('f-dep-icao').value || '').toUpperCase(),
+        destination_iata: (document.getElementById('f-dest-iata').value || '').toUpperCase(),
+        destination_icao: (document.getElementById('f-dest-icao').value || '').toUpperCase(),
+        aircraft_type: document.getElementById('f-aircraft').value,
+        passengers: parseInt(document.getElementById('f-pax').value) || 0,
+        cargo: parseInt(document.getElementById('f-cargo').value) || 0,
+        takeoff_weight: parseInt(document.getElementById('f-tow').value) || 0,
+        tfg: document.getElementById('f-tfg').value,
+        ttg: document.getElementById('f-ttg').value,
+        enr: document.getElementById('f-enr').value,
+        remaining: document.getElementById('f-remaining').value,
+        tfu: document.getElementById('f-tfu').value,
+        flight_level: document.getElementById('f-fl').value,
+        landing_speed: parseInt(document.getElementById('f-lspd').value) || 0,
+        landing_vs: parseInt(document.getElementById('f-lvs').value) || 0,
+        flight_hours: (parseInt(document.getElementById('f-hours').value) || 0) + ((parseInt(document.getElementById('f-minutes').value) || 0) / 60)
+      };
+
+      try {
+        if (isSdkReady && window.dataSdk && window.dataSdk.create) {
+          const r = await window.dataSdk.create(record);
+          if (!r.isOk) alert('儲存失敗：' + (r.error || '請再試一次'));
+        } else {
+          record.__backendId = 'local_' + Date.now();
+          flights.push(record);
+          renderFlights();
+        }
+        e.target.reset();
+        toggleForm();
+      } catch (err) {
+        alert('儲存過程發生錯誤：' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function formatAirport(iata, icao, oldField) {
+      const displayIata = iata || oldField || '—';
+      const tooltipIcao = icao ? `ICAO: ${icao}` : '';
+
+      if (tooltipIcao) {
+        return `<span title="${tooltipIcao}" class="cursor-help border-b border-dotted border-pink-400/50 hover:text-pink-300 transition-colors">${displayIata}</span>`;
+      }
+      return displayIata;
+    }
+
+    function renderFlights() {
+      const tbody = document.getElementById('flight-table-body');
+      const empty = document.getElementById('empty-state');
+      tbody.innerHTML = '';
+
+      const sorted = [...flights].sort((a, b) => (b.flight_date || '').localeCompare(a.flight_date || ''));
+
+      sorted.forEach(f => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/50 transition-colors whitespace-nowrap text-center align-middle';
+        
+        const depStr = formatAirport(f.departure_iata, f.departure_icao, f.departure_airport);
+        const destStr = formatAirport(f.destination_iata, f.destination_icao, f.destination_airport);
+
+        tr.innerHTML = `
+          <td class="p-3 text-pink-100 font-medium text-center align-middle">${f.flight_date || '—'}</td>
+          <td class="p-3 text-center align-middle"><span class="bg-pink-950/80 text-pink-300 border border-pink-800/40 px-2 py-0.5 rounded text-xs font-semibold">${f.aircraft_type || '—'}</span></td>
+          <td class="p-3 font-semibold text-slate-100 text-center align-middle">${depStr}</td>
+          <td class="p-3 text-pink-400/70 text-center px-1 align-middle">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 inline-block align-middle"></i>
+          </td>
+          <td class="p-3 font-semibold text-slate-100 text-center align-middle">${destStr}</td>
+          <td class="p-3 font-bold text-pink-400 text-center align-middle">${formatHoursToHM(f.flight_hours)}</td>
+          <td class="p-3 text-center align-middle">${f.flight_level ? 'FL' + f.flight_level : '—'}</td>
+          <td class="p-3 text-center align-middle">${f.passengers || 0}</td>
+          <td class="p-3 text-center align-middle">${f.cargo || 0}</td>
+          <td class="p-3 text-center align-middle">${f.takeoff_weight || 0}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.tfg || '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.ttg || '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.enr || '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.remaining || '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.tfu || '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.landing_speed ? f.landing_speed + ' kt' : '—'}</td>
+          <td class="p-3 opacity-90 text-center align-middle">${f.landing_vs ? f.landing_vs + ' fpm' : '—'}</td>
+          <td class="p-3 text-center align-middle">
+            <button class="text-pink-400/60 hover:text-pink-300 p-1 rounded hover:bg-pink-900/30 transition-all" title="刪除" onclick="deleteFlight('${f.__backendId}')">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalA359 = flights.filter(f => f.aircraft_type === 'A359').reduce((s, f) => s + (Number(f.flight_hours) || 0), 0);
+      const totalA35K = flights.filter(f => f.aircraft_type === 'A35K').reduce((s, f) => s + (Number(f.flight_hours) || 0), 0);
+
+      document.getElementById('hours-a359').textContent = formatHoursToHM(totalA359);
+      document.getElementById('hours-a35k').textContent = formatHoursToHM(totalA35K);
+
+      empty.style.display = flights.length ? 'none' : 'flex';
+      lucide.createIcons();
+    }
+
+    async function deleteFlight(backendId) {
+      const f = flights.find(item => item.__backendId === backendId);
+      if (!f) return;
+
+      if (isSdkReady && window.dataSdk && window.dataSdk.delete) {
+        await window.dataSdk.delete(f);
+      } else {
+        flights = flights.filter(item => item.__backendId !== backendId);
+        renderFlights();
+      }
+    }
+
+    initApp();
+  </script>
+ </body></html>
